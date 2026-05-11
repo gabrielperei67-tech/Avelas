@@ -1,0 +1,10 @@
+
+{
+  "name": "GG Control",
+  "short_name": "GG",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0f0f0f",
+  "theme_color": "#00c853",
+  "icons": []
+}

@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GG Control</title>
+<link rel="manifest" href="manifest.json">
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#0f0f0f;
+    color:white;
+    margin:0;
+    padding:20px;
+}
+.card{
+    background:#1a1a1a;
+    padding:20px;
+    border-radius:16px;
+    margin-bottom:20px;
+}
+input,button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    margin-top:10px;
+    font-size:16px;
+}
+button{
+    background:#00c853;
+    color:white;
+    font-weight:bold;
+}
+.result{
+    margin-top:15px;
+    line-height:1.8;
+}
+h1{
+    text-align:center;
+}
+</style>
+</head>
+<body>
+
+<h1>💰 GG Control</h1>
+
+<div class="card">
+    <h2>Registrar Venda</h2>
+    <input type="number" id="valor" placeholder="Digite o valor da venda">
+    <button onclick="registrarVenda()">Registrar</button>
+
+    <div class="result" id="resultado"></div>
+</div>
+
+<div class="card">
+    <h2>Total da Semana</h2>
+    <div id="totalSemana">R$0,00</div>
+</div>
+
+<script>
+let vendas = JSON.parse(localStorage.getItem("vendas")) || [];
+
+function atualizarTotal(){
+    let total = vendas.reduce((acc,v)=>acc+v,0);
+    document.getElementById("totalSemana").innerText =
+        total.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+}
+
+function registrarVenda(){
+    let valor = parseFloat(document.getElementById("valor").value);
+
+    if(!valor || valor <=0){
+        alert("Digite um valor válido");
+        return;
+    }
+
+    vendas.push(valor);
+    localStorage.setItem("vendas",JSON.stringify(vendas));
+
+    let admin = valor * 0.4;
+    let socio = valor * 0.4;
+    let suporte = valor * 0.2;
+
+    document.getElementById("resultado").innerHTML = `
+        ✅ Venda registrada<br><br>
+        💵 Venda: ${valor.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}<br>
+        👤 Você: ${admin.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}<br>
+        🤝 Sócio: ${socio.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}<br>
+        🛠️ Suporte: ${suporte.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+    `;
+
+    document.getElementById("valor").value = "";
+
+    atualizarTotal();
+}
+
+atualizarTotal();
+</script>
+
+</body>
+</html>
